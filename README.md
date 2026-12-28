@@ -32,3 +32,23 @@ The application uses a dependency-free static SPA, with hash navigation and brow
 - Proposed foundation courses/certifications are not accredited qualifications. No payments, recognized credentials or real admissions.
 - Rule-based chatbot uses local grades, not an external LLM or clinical advice. Do not enter sensitive personal data.
 - Real-school deployment would require verified identity and school role authorization, secure backend/storage, data retention and safeguarding policies, accessibility review, actual curriculum and accredited partners, and appropriately staffed student services.
+
+## Version 2 – digital school ecosystem
+
+- Four demo role views: student, teacher, parent/guardian, administrator. Teacher assessment publication and admin attendance edits feed the student and family dashboards.
+- Timed original subject assessments with automatic scoring, feedback and optional explicit gradebook publication; attempts and results persist locally.
+- Adaptive daily revision planner driven by topic-level marks and an adjustable study budget.
+- Library with searchable original resources, saved items and text downloads, plus interactive Ohm's law, pH, numeric data and derivative simulations.
+- Local subject doubt threads and instructor responses.
+- Qualification pathways: short certifications, proposed two-year school-aligned vocational certificates, post-Class-10 polytechnic diploma progression and university degree preparation. **No accredited qualifications are awarded.** Formal engineering diplomas usually take 3 years or more; parallel attendance and delivery require institution approval. BCA generally requires 10+2 or accepted equivalent; the Class 11–12 track is preparatory, not an actual degree. Verify admission and qualification rules directly with approved institutions.
+- Local milestone tracker and explicitly demo-only achievement record verification.
+- Career planner with university application stages, scholarship and apprenticeship research tasks, language courses, portfolio export and non-clinical interest reflection.
+- Clubs, RSVP activities, fictional ID and report export, parent–teacher appointment requests, admin admissions/faculty/attendance/fictional fee ledger/support/event management.
+- Safeguarding workflow is a non-sensitive local simulation, not a confidential reporting service or a route to a real professional.
+
+No production authentication, actual payments, clinical service, regulated qualification award, networked multi-user messaging or secure backend is provided. For a real school these features require verified roles, appropriate safeguarding, accredited institutional partners, real curriculum content, secure data handling and qualified staff.
+
+Eligibility references:
+- IGNOU BCA programme listing: https://www.ignou.ac.in/schools/programme/BCA_NEW
+- UGC simultaneous academic programmes guidance: https://www.ugc.gov.in/pdfnews/5729348_Guidelines-for-pursuing-two-academic-programmes-simultaneously.pdf
+- AICTE Approval Process Handbook (illustrative diploma structure; verify current provider-specific requirements): https://aicte-qa.aicte-india.org/sites/default/files/Approval%20Process%20Handbook%20-%20Revised.pdf

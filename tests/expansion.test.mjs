@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assessmentBank,pathwayPrograms,scoreAssessment,makeStudyPlan,ohmsLaw,phClass,mean} from '../extras-data.js';
+import {initialState,priorities,programs} from '../data.js';
+test('all five subjects have original gradable exam banks',()=>{assert.equal(assessmentBank.length,5);for(const a of assessmentBank){const answers=Object.fromEntries(a.questions.map((q,i)=>[i,q.correct]));assert.equal(scoreAssessment(a,answers).score,100);assert.equal(scoreAssessment(a,{}).score,0)}});
+test('partial assessment score preserves exact question/topic feedback',()=>{const a=assessmentBank[0],r=scoreAssessment(a,{0:0,1:0});assert.equal(r.score,25);assert.equal(r.detail[2].answer,null);assert.equal(r.detail[0].topic,1)});
+test('adaptive study plan is sorted from highest need and respects minute budget',()=>{const s=initialState();const p=makeStudyPlan(priorities(s),60);assert.equal(p[0].topic,'Organic Chemistry');assert.equal(p.reduce((n,x)=>n+x.minutes,0),60);assert.equal(makeStudyPlan(priorities(s),1000).reduce((n,x)=>n+x.minutes,0),180)});
+test('virtual lab calculations',()=>{assert.equal(ohmsLaw(12,6),2);assert.equal(phClass(7),'Neutral');assert.equal(phClass(2),'Acidic');assert.equal(phClass(12),'Basic');assert.equal(mean([12,18,24,30]),21)});
+test('degree progression is labelled separately from parallel certificates and diplomas',()=>{assert.ok(programs.length>18);const bca=pathwayPrograms.find(p=>p.id==='degree-bca');assert.equal(bca.kind,'degree');assert.match(bca.eligibility,/10\+2/);assert.match(pathwayPrograms.find(p=>p.id==='voc-computing').finish,/Not a recognised degree/);assert.match(pathwayPrograms.find(p=>p.id==='dip-cse').duration,/3 years/)});
+test('extended state has independent local records',()=>{const a=initialState(),b=initialState();a.events.push({id:'new'});assert.notEqual(a.events.length,b.events.length);a.portfolio.push({title:'Project'});assert.equal(b.portfolio.length,0);assert.equal(b.assessmentAttempt,null)});

@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initialState,averageScore,priorities,validScore,coachingReply} from '../data.js';
+test('initial average and weakest topic derive from grades',()=>{const s=initialState();assert.equal(averageScore(s),79);assert.equal(priorities(s)[0].topic,'Organic Chemistry')});
+test('teacher changes affect average, focus and coaching response',()=>{const s=initialState();s.grades.chemistry={score:100,topics:[100,100,100]};assert.equal(averageScore(s),86);assert.equal(priorities(s)[0].topic,'Calculus');assert.match(coachingReply('what should I focus on?',s),/Calculus/);assert.match(coachingReply('what should I focus on?',s),/86%/)});
+test('grades enforce range and whole numbers',()=>{for(const x of [0,50,100])assert.ok(validScore(x));for(const x of [-1,101,NaN,2.5,'40'])assert.ok(!validScore(x))});
+test('assistant uses assignment status and avoids clinical advice',()=>{const s=initialState();s.submissions.maths={name:'a.pdf'};assert.match(coachingReply('assignments',s),/4 subject assignments/);assert.match(coachingReply('I am stressed',s),/trusted adult/)});
